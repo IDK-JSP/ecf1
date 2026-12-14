@@ -20,5 +20,6 @@ export class AuthRoutes {
 
   private initializeRoutes(): void {
     this.router.post("/login", this.controller.login);
+    this.router.post("/register", this.controller.register);
   }
 }

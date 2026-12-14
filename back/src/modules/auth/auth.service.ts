@@ -44,4 +44,26 @@ export class AuthService {
         });
         return { token };
     }
+    public async register(
+        name: string,
+        password: string,
+    ): Promise<{ id: string; name: string; role: string }> {
+        const hash = await bcrypt.hash(password, 10);
+        const DEFAULT_ROLE = "mecano"
+
+        try {
+            const user = await this.authRepository.create({
+                name,
+                password: hash,
+                role: DEFAULT_ROLE,
+            });
+            return { id: String(user.id), name: user.name, role: user.role };
+        } catch (error) {
+            // P2002 = violation de la contrainte unique Prisma sur `name`
+            if ((error as { code?: string }).code === "P2002") {
+                throw new UserAlreadyExistsError();
+            }
+            throw error;
+        }
+    }
 }
