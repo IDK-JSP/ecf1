@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model reservation {
+  id    Int    @id @default(autoincrement())
+  date_ String @db.VarChar(255)
+  name  String @db.VarChar(50)
+}
+
+model stock {
+  id       Int    @id @default(autoincrement())
+  name     String @db.VarChar(50)
+  quantity String @db.VarChar(50)
+}
+
+model user_ {
+  id       Int    @id @default(autoincrement())
+  name     String @unique(map: "name") @db.VarChar(50)
+  password String @db.VarChar(255)
+  role     String @db.VarChar(50)
+}
