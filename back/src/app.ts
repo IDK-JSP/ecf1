@@ -1,5 +1,6 @@
 import express, { type Express, type Request, type Response } from "express";
 import { AuthRoutes } from "./modules/auth/auth.route";
+import cors from "cors";
 
 export class App {
   public readonly app: Express;
@@ -12,6 +13,7 @@ export class App {
 
   private configureMiddlewares(): void {
     this.app.use(express.json());
+    this.app.use(cors());
   }
 
   private configureRoutes(): void {

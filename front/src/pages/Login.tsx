@@ -1,4 +1,4 @@
-import { Button, TextField } from "@mui/material";
+import { Button, ButtonGroup, TextField } from "@mui/material";
 import { useState } from "react";
 import { postData } from "../api/postData.tsx";
 import { jwtDecode } from "jwt-decode";
@@ -13,12 +13,19 @@ interface TokenPayload {
 function Login() {
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
-
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [currentForm, setCurrentForm] = useState("login");
   const navigate = useNavigate();
 
   const handleClick = async () => {
+    if (currentForm === "register") {
+      if (password === "" || password !== confirmPassword) {
+        return alert("Mot de passe non-identique");
+      }
+    }
+
     const response = await postData(
-      "/api/auth/login",
+      `/api/auth${currentForm === "register" ? "/register" : "/login"}`,
       { name: name, password: password },
       false,
       "Connexion réussie",
@@ -38,26 +45,85 @@ function Login() {
   };
   return (
     <div className="flex flex-col items-center justify-center min-h-screen w-full gap-4">
-      <TextField
-        id="filled-basic"
+      <ButtonGroup>
+        <Button
+          variant={currentForm === "login" ? "contained" : "outlined"}
 
-        label="Nom"
-        variant="filled"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-      />
-      <TextField
-        id="filled-basic"
+          onClick={() => setCurrentForm("login")}
+        >
+          Connexion
+        </Button>
+        <Button
+          variant={currentForm === "register" ? "contained" : "outlined"}
+          onClick={() => setCurrentForm("register")}
+        >
+          Inscription
+        </Button>
+      </ButtonGroup>
+      {currentForm === "login" ? (
+        <>
+          <TextField
+            id="filled-basic"
 
-        label="Mot de passe"
-        variant="filled"
-        type="password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-      />
-      <Button color="success" variant="contained" onClick={() => handleClick()}>
-        Connexion <LoginIcon />
-      </Button>
+            label="Nom"
+            variant="filled"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
+          <TextField
+            id="filled-basic"
+
+            label="Mot de passe"
+            variant="filled"
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+          <Button
+            color="success"
+            variant="contained"
+            onClick={() => handleClick()}
+          >
+            Connexion <LoginIcon />
+          </Button>
+        </>
+      ) : (
+        <>
+          <TextField
+            id="filled-basic"
+
+            label="Nom"
+            variant="filled"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
+          <TextField
+            id="filled-basic"
+
+            label="Mot de passe"
+            variant="filled"
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+          <TextField
+            id="filled-basic"
+
+            label="Confirmer le mot de passe"
+            variant="filled"
+            type="password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+          />
+          <Button
+            color="success"
+            variant="contained"
+            onClick={() => handleClick()}
+          >
+            Connexion <LoginIcon />
+          </Button>
+        </>
+      )}
     </div>
   );
 }
