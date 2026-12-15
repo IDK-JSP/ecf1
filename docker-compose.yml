@@ -1,0 +1,17 @@
+services:
+  api:
+    build: ./back
+    ports:
+      - "3000:3000"
+    environment:
+      JWT_SECRET: ${JWT_SECRET}
+    volumes:
+      - ./back:/back
+      - /back/node_modules
+  front:
+    build: ./front
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./front:/front
+      - /front/node_modules

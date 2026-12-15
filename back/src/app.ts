@@ -1,6 +1,8 @@
 import express, { type Express, type Request, type Response } from "express";
 import { AuthRoutes } from "./modules/auth/auth.route";
 import cors from "cors";
+import { StockRoute } from "./modules/stock/stock.route";
+import { errorHandler } from "./middlewares/errorHandler";
 
 export class App {
   public readonly app: Express;
@@ -9,6 +11,7 @@ export class App {
     this.app = express();
     this.configureMiddlewares();
     this.configureRoutes();
+    this.configureErrorHandler();
   }
 
   private configureMiddlewares(): void {
@@ -23,6 +26,11 @@ export class App {
 
     const authRoutes = new AuthRoutes();
     this.app.use("/api/auth", authRoutes.router);
-    console.log("AuthRoutes mounted on /api/auth");
+
+    const stockRoutes = new StockRoute();
+    this.app.use("/api/stock", stockRoutes.router);
+  }
+  private configureErrorHandler(): void {
+    this.app.use(errorHandler);
   }
 }
