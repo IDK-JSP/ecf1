@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { loginSchema } from "../../schemas/auth.schema";
+import { registerSchema } from "../../schemas/auth.schema";
 import {
   AuthService,
   InvalidCredentialsError,
@@ -10,8 +10,6 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   public login = async (req: Request, res: Response): Promise<void> => {
-    loginSchema.parse(req.body);
-
     try {
       const { name, password } = req.body;
       const result = await this.authService.login(name, password);
@@ -26,6 +24,7 @@ export class AuthController {
     }
   };
   public register = async (req: Request, res: Response): Promise<void> => {
+    registerSchema.parse(req.body);
     try {
       const { name, password } = req.body;
       const user = await this.authService.register(name, password);
