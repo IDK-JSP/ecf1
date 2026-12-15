@@ -11,6 +11,7 @@ model reservation {
   id    Int    @id @default(autoincrement())
   date_ String @db.VarChar(255)
   name  String @db.VarChar(50)
+  time_ String @db.VarChar(5)
 }
 
 model stock {
