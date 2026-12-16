@@ -9,7 +9,6 @@ import { toast } from "react-toastify";
 interface TokenPayload {
   id?: string;
   role?: string;
-  exp?: number;
 }
 function Login() {
   const [name, setName] = useState("");
@@ -26,7 +25,7 @@ function Login() {
     }
 
     const response = await postData(
-      `/api/auth${currentForm === "register" ? "/register" : "/login"}`,
+      `/auth${currentForm === "register" ? "/register" : "/login"}`,
       { name: name, password: password },
       false,
       "Connexion réussie",

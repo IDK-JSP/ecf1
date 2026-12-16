@@ -3,6 +3,7 @@ import { prisma } from "../../config/prisma";
 import { StockController } from "./stock.controller";
 import { StockRepository } from "./stock.repository";
 import { StockService } from "./stock.service";
+import { authMiddleware } from "../../middlewares/auth";
 
 export class StockRoute {
   public readonly router: Router;
@@ -17,7 +18,8 @@ export class StockRoute {
   }
 
   private initializeRoutes(): void {
-    this.router.get("/", this.controller.getAllStocks);
-    this.router.post("/", this.controller.createStock);
+    this.router.get("/", authMiddleware, this.controller.getAllStocks);
+    this.router.post("/", authMiddleware, this.controller.createStock);
+    this.router.patch("/:id", authMiddleware, this.controller.updateQuantity);
   }
 }

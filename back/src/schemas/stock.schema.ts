@@ -6,3 +6,10 @@ export const createStockSchema = z.object({
     .number({ error: "Une quuantité est requise" })
     .min(1, "La quantité doit être d'au moins 1"),
 });
+export const stockIdSchema = z.object({
+  id: z.coerce.number().int().min(1, ""),
+});
+
+export const updateQuantitySchema = z.object({
+  quantity: z.number().int(),
+});
