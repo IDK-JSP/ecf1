@@ -1,7 +1,10 @@
 import { StockService } from "./stock.service";
 import type { Request, Response } from "express";
-import { loginSchema } from "../../schemas/auth.schema";
-import { createStockSchema } from "../../schemas/stock.schema";
+import {
+  createStockSchema,
+  stockIdSchema,
+  updateQuantitySchema,
+} from "../../schemas/stock.schema";
 
 export class StockController {
   constructor(private readonly stockService: StockService) {}
@@ -19,5 +22,18 @@ export class StockController {
     console.log(newStock);
 
     return res.status(200).json(newStock);
+  };
+  public updateQuantity = async (req: Request, res: Response) => {
+    const { id } = stockIdSchema.parse(req.params);
+    const { quantity } = updateQuantitySchema.parse(req.body);
+
+    const stock = await this.stockService.updateQuantity(id, quantity);
+
+    return res.status(200).json(stock);
+  };
+  public deleteStock = async (req: Request, res: Response) => {
+    const { id } = stockIdSchema.parse(req.params);
+    const deletedStock = await this.stockService.deleteStock(id);
+    return res.status(200).json(deletedStock);
   };
 }

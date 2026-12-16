@@ -15,4 +15,16 @@ export class StockRepository {
 
     return newStock;
   }
+  public async updateQuantity(
+    id: number,
+    quantity: number,
+  ): Promise<StockType> {
+    return this.prisma.stock.update({
+      where: { id },
+      data: { quantity },
+    });
+  }
+  public async delete(id: number): Promise<StockType> {
+    return this.prisma.stock.delete({ where: { id } });
+  }
 }

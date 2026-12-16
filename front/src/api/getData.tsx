@@ -5,7 +5,9 @@ const API_URL = "http://localhost:3000/api";
 export async function getData(path: string, token = true) {
   const res = await fetch(`${API_URL}${path}`, {
     headers: token
-      ? { Authorization: `Bearer ${localStorage.getItem("token")}` }
+      ? {
+          Authorization: `Bearer ${JSON.parse(localStorage.getItem("user")!).token}`,
+        }
       : {},
   });
 

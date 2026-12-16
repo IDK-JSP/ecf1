@@ -14,7 +14,10 @@ export function errorHandler(
     status = 400;
     messages = err.issues.map((i) => i.message);
   }
-
+  if (err.code === "P2025") {
+    status = 404;
+    messages = ["Stock introuvable"];
+  }
   if (status === 500) {
     console.error(err);
     messages = ["Erreur interne du serveur"];

@@ -1,20 +1,14 @@
+// pages/Stock.tsx
 import { useNavigate } from "react-router";
-import { Button, Card, CardContent, Typography } from "@mui/material";
+import { Button } from "@mui/material";
 import { Logout } from "@mui/icons-material";
-import { useEffect, useState } from "react";
-import { getData } from "../api/getData.tsx";
-
-type StockItem = { id: number; name: string; quantity: number };
+import StockCard from "../components/StockCard.tsx";
+import StockForm from "../components/StockForm.tsx";
+import { useStock } from "../contexts/StockContext.tsx";
 
 function Stock() {
   const navigate = useNavigate();
-  const [stocks, setStocks] = useState<StockItem[]>([]);
-
-  useEffect(() => {
-    getData("/stock", false).then((res) => {
-      if (res.success) setStocks(res.data);
-    });
-  }, []);
+  const { stocks } = useStock();
 
   return (
     <>
@@ -28,16 +22,14 @@ function Stock() {
       >
         Deconnexion <Logout />
       </Button>
-
-      {stocks.map((s) => (
-        <Card key={s.id} sx={{ m: 2, maxWidth: 300 }}>
-          <CardContent>
-            <Typography variant="h6">{s.name}</Typography>
-            <Typography>Quantité : {s.quantity}</Typography>
-          </CardContent>
-        </Card>
-      ))}
+      <StockForm />
+      <div className="flex flex-col items-center justify-center min-h-screen w-full gap-4">
+        {stocks.map((s) => (
+          <StockCard key={s.id} stock={s} />
+        ))}
+      </div>
     </>
   );
 }
+
 export default Stock;

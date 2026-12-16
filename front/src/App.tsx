@@ -3,6 +3,7 @@ import Login from "./pages/Login.tsx";
 import { Route, Routes } from "react-router";
 import { ProtectedRoute } from "./components/ProtectedRoute.tsx";
 import Stock from "./pages/Stock.tsx";
+import { StockProvider } from "./contexts/StockContext.tsx";
 
 function App() {
   return (
@@ -13,7 +14,9 @@ function App() {
           path="/stock"
           element={
             <ProtectedRoute>
-              <Stock />
+              <StockProvider>
+                <Stock />
+              </StockProvider>
             </ProtectedRoute>
           }
         />

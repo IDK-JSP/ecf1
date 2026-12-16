@@ -1,6 +1,6 @@
 import { toast } from "react-toastify";
 
-const API_URL = "http://localhost:3000";
+const API_URL = "http://localhost:3000/api";
 
 export async function postData(
   path: string,
@@ -13,7 +13,7 @@ export async function postData(
     headers: {
       "Content-Type": "application/json",
       ...(token && {
-        Authorization: `Bearer ${localStorage.getItem("token")}`,
+        Authorization: `Bearer ${JSON.parse(localStorage.getItem("user")!).token}`,
       }),
     },
     body: JSON.stringify(data),
