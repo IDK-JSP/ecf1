@@ -1,10 +1,26 @@
 services:
+  db:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: ecf1
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
   api:
     build: ./back
     ports:
       - "3000:3000"
     environment:
       JWT_SECRET: ${JWT_SECRET}
+      DATABASE_URL: mysql://root:root@db:3306/ecf1
+    depends_on:
+      db:
+        condition: service_healthy
     volumes:
       - ./back:/back
       - /back/node_modules
@@ -15,3 +31,6 @@ services:
     volumes:
       - ./front:/front
       - /front/node_modules
+
+volumes:
+  db_data:

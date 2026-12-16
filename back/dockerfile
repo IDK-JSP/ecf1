@@ -11,4 +11,4 @@ ARG DATABASE_URL="mysql://root:root@host.docker.internal:3306/ecf1"
 ENV DATABASE_URL=$DATABASE_URL
 RUN DATABASE_URL=$DATABASE_URL npx prisma generate
 
-CMD ["npm", "run", "dev"]
+CMD ["sh", "-c", "npx prisma db push && npx prisma generate && npm run dev"]
