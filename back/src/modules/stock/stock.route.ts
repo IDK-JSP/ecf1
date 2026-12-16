@@ -21,5 +21,6 @@ export class StockRoute {
     this.router.get("/", authMiddleware, this.controller.getAllStocks);
     this.router.post("/", authMiddleware, this.controller.createStock);
     this.router.patch("/:id", authMiddleware, this.controller.updateQuantity);
+    this.router.delete("/:id", authMiddleware, this.controller.deleteStock);
   }
 }

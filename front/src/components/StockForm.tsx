@@ -4,10 +4,12 @@ import { useState } from "react";
 import { toast } from "react-toastify";
 import { postData } from "../api/postData.tsx";
 import type { StockItem } from "./StockCard.tsx";
+import { useStock } from "../contexts/StockContext.tsx";
 
 function StockForm({ onCreated }: { onCreated?: (stock: StockItem) => void }) {
   const [name, setName] = useState("");
   const [quantity, setQuantity] = useState("");
+  const { getStock } = useStock();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -22,6 +24,7 @@ function StockForm({ onCreated }: { onCreated?: (stock: StockItem) => void }) {
       onCreated?.(res.data);
       setName("");
       setQuantity("");
+      getStock();
     }
   };
 

@@ -24,4 +24,7 @@ export class StockRepository {
       data: { quantity },
     });
   }
+  public async delete(id: number): Promise<StockType> {
+    return this.prisma.stock.delete({ where: { id } });
+  }
 }

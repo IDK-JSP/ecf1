@@ -2,20 +2,13 @@
 import { useNavigate } from "react-router";
 import { Button } from "@mui/material";
 import { Logout } from "@mui/icons-material";
-import { useEffect, useState } from "react";
-import { getData } from "../api/getData.tsx";
-import StockCard, { type StockItem } from "../components/StockCard.tsx";
+import StockCard from "../components/StockCard.tsx";
 import StockForm from "../components/StockForm.tsx";
+import { useStock } from "../contexts/StockContext.tsx";
 
 function Stock() {
   const navigate = useNavigate();
-  const [stocks, setStocks] = useState<StockItem[]>([]);
-
-  useEffect(() => {
-    getData("/stock").then((res) => {
-      if (res.success) setStocks(res.data);
-    });
-  }, []);
+  const { stocks } = useStock();
 
   return (
     <>

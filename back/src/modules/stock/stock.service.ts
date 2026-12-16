@@ -23,4 +23,7 @@ export class StockService {
   ): Promise<StockType> {
     return this.stockRepository.updateQuantity(id, quantity);
   }
+  public async deleteStock(id: number): Promise<StockType> {
+    return this.stockRepository.delete(id);
+  }
 }

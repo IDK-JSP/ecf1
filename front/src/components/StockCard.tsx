@@ -6,24 +6,28 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { patchData } from "../api/patchData.tsx";
+import { deleteData } from "../api/deleteData.tsx";
+import { useStock } from "../contexts/StockContext.tsx";
 
 export type StockItem = { id: number; name: string; quantity: number };
 
 function StockCard({ stock }: { stock: StockItem }) {
   const [quantity, setQuantity] = useState(stock.quantity);
-  const saved = useRef(stock.quantity);
-
+  const { getStock } = useStock();
   useEffect(() => {
-    if (quantity === saved.current) return;
     const timer = setTimeout(() => {
-      patchData(`/stock/${stock.id}`, { quantity }).then((res) => {
-        if (res.success) saved.current = quantity;
-      });
+      patchData(`/stock/${stock.id}`, { quantity });
+      getStock();
     }, 600);
     return () => clearTimeout(timer);
   }, [quantity, stock.id]);
+
+  const handleDelete = async () => {
+    await deleteData(`/stock/${stock.id}`);
+    getStock();
+  };
 
   return (
     <Card sx={{ m: 2, maxWidth: 300 }}>
@@ -41,6 +45,9 @@ function StockCard({ stock }: { stock: StockItem }) {
           />
           <Button onClick={() => setQuantity((q) => q + 5)}>+5</Button>
         </div>
+        <Button color="error" onClick={handleDelete}>
+          Supprimer
+        </Button>
       </CardContent>
     </Card>
   );

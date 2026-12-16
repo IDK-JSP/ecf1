@@ -31,4 +31,9 @@ export class StockController {
 
     return res.status(200).json(stock);
   };
+  public deleteStock = async (req: Request, res: Response) => {
+    const { id } = stockIdSchema.parse(req.params);
+    const deletedStock = await this.stockService.deleteStock(id);
+    return res.status(200).json(deletedStock);
+  };
 }
