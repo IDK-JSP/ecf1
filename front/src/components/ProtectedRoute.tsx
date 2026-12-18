@@ -17,7 +17,7 @@ function hasValidSession(): boolean {
 
 export function ProtectedRoute({
   children,
-  redirectTo = "/login",
+  redirectTo = "/",
 }: ProtectedRouteProps) {
   const location = useLocation();
 
