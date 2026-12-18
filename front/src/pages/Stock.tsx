@@ -17,7 +17,7 @@ function Stock() {
         onClick={() => {
           localStorage.setItem("isLogged", JSON.stringify(false));
           localStorage.removeItem("user");
-          navigate("/login");
+          navigate("/");
         }}
       >
         Deconnexion <Logout />
