@@ -1,4 +1,6 @@
-const API_URL = "http://localhost:3000";
+import { toast } from "react-toastify";
+
+const API_URL = "http://localhost:3000/api";
 
 export async function postData(
   path: string,
@@ -6,24 +8,26 @@ export async function postData(
   token = true,
   successMessage = "Succès",
 ) {
-  try {
-    const res = await fetch(`${API_URL}${path}`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        ...(token && {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-        }),
-      },
-      body: JSON.stringify(data),
-    });
+  const res = await fetch(`${API_URL}${path}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      ...(token && {
+        Authorization: `Bearer ${JSON.parse(localStorage.getItem("user")!).token}`,
+      }),
+    },
+    body: JSON.stringify(data),
+  });
 
-    const body = await res.json();
+  const body = await res.json().catch(() => null);
 
-    if (!res.ok)
-      return { success: false as const, message: body.message as string };
-    return { success: true as const, message: successMessage, data: body };
-  } catch (e) {
-    return { success: false as const, message: (e as Error).message };
+  if (!res.ok) {
+    const messages: string[] = Array.isArray(body)
+      ? body
+      : [body?.message ?? "Une erreur est survenue"];
+    messages.forEach((m) => toast.error(m));
+    return { success: false as const, messages };
   }
+
+  return { success: true as const, message: successMessage, data: body };
 }

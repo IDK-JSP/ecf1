@@ -4,11 +4,11 @@ import { postData } from "../api/postData.tsx";
 import { jwtDecode } from "jwt-decode";
 import { useNavigate } from "react-router";
 import { Login as LoginIcon } from "@mui/icons-material";
+import { toast } from "react-toastify";
 
 interface TokenPayload {
   id?: string;
   role?: string;
-  exp?: number;
 }
 function Login() {
   const [name, setName] = useState("");
@@ -20,12 +20,12 @@ function Login() {
   const handleClick = async () => {
     if (currentForm === "register") {
       if (password === "" || password !== confirmPassword) {
-        return alert("Mot de passe non-identique");
+        return toast.error("Mot de passe différent");
       }
     }
 
     const response = await postData(
-      `/api/auth${currentForm === "register" ? "/register" : "/login"}`,
+      `/auth${currentForm === "register" ? "/register" : "/login"}`,
       { name: name, password: password },
       false,
       "Connexion réussie",
@@ -120,7 +120,7 @@ function Login() {
             variant="contained"
             onClick={() => handleClick()}
           >
-            Connexion <LoginIcon />
+            Inscription <LoginIcon />
           </Button>
         </>
       )}

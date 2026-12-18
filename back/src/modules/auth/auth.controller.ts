@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { loginSchema, registerSchema } from "../../schemas/auth.schema";
+import { registerSchema } from "../../schemas/auth.schema";
 import {
   AuthService,
   InvalidCredentialsError,
@@ -10,14 +10,8 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   public login = async (req: Request, res: Response): Promise<void> => {
-    const parsed = loginSchema.safeParse(req.body);
-    if (!parsed.success) {
-      res.status(400).json({ errors: parsed.error.issues });
-      return;
-    }
-
     try {
-      const { name, password } = parsed.data;
+      const { name, password } = req.body;
       const result = await this.authService.login(name, password);
       res.status(200).json(result);
     } catch (error) {
@@ -30,14 +24,9 @@ export class AuthController {
     }
   };
   public register = async (req: Request, res: Response): Promise<void> => {
-    const parsed = registerSchema.safeParse(req.body);
-    if (!parsed.success) {
-      res.status(400).json({ errors: parsed.error.issues });
-      return;
-    }
-
+    registerSchema.parse(req.body);
     try {
-      const { name, password } = parsed.data;
+      const { name, password } = req.body;
       const user = await this.authService.register(name, password);
       const token = await this.authService.login(name, password);
       res.status(201).json(token);

@@ -17,7 +17,7 @@ model reservation {
 model stock {
   id       Int    @id @default(autoincrement())
   name     String @db.VarChar(50)
-  quantity String @db.VarChar(50)
+  quantity Int
 }
 
 model user_ {
